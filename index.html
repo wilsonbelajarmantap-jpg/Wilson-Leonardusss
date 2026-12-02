@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wilson Leonardus | Cyberpunk Biography</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyberBg: '#040B1A',
+            cyberCard: '#08132B',
+            cyberBlue: '#38BDF8',
+            cyberYellow: '#FACC15',
+            cyberRed: '#EF4444',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Rajdhani', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #040B1A;
+      color: #38BDF8;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated Cyberpunk Grid Background */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      animation: gridDrift 22s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 42px 42px;
+      }
+    }
+
+    /* Subtle Ambient Scanline Overlay */
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+    }
+
+    /* Clean Chamfered Corners */
+    .cyber-cut {
+      clip-path: polygon(
+        14px 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%,
+        0 14px
+      );
+    }
+
+    .cyber-cut-sm {
+      clip-path: polygon(
+        8px 0,
+        100% 0,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        0 100%,
+        0 8px
+      );
+    }
+
+    /* Rotating HUD Rings */
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes spinReverse {
+      from {
+        transform: rotate(360deg);
+      }
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    .hud-ring-outer {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .hud-ring-inner {
+      animation: spinReverse 16s linear infinite;
+    }
+
+    /* Typewriter Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background-color: #FACC15;
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 0.85s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Hero Entrance Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-1 {
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .animate-hero-2 {
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    .animate-hero-3 {
+      opacity: 0;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    /* Panel Transition */
+    @keyframes panelEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .panel-animate {
+      animation: panelEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Staggered Item Reveal */
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .stagger-item {
+      opacity: 0;
+      animation: slideInRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+
+    /* Hobby Card Laser Scan on Hover */
+    .hobby-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -20%;
+      height: 2px;
+      background: #FACC15;
+      box-shadow: 0 0 12px #FACC15;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .hobby-card:hover::after {
+      opacity: 1;
+      animation: laserScan 1.5s linear infinite;
+    }
+
+    @keyframes laserScan {
+      0% {
+        top: 0%;
+      }
+      100% {
+        top: 100%;
+      }
+    }
+
+    /* Verse Box Subtle Glow Pulse */
+    @keyframes borderPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 rgba(250, 204, 21, 0);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.15);
+      }
+    }
+
+    .verse-pulse {
+      animation: borderPulse 4s ease-in-out infinite;
+    }
+
+    /* Song Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% {
+        height: 4px;
+      }
+      50% {
+        height: 14px;
+      }
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 1px;
+      transition: height 0.2s ease;
+    }
+
+    .song-row:hover .eq-bar,
+    .song-row.active-track .eq-bar {
+      animation: eqBounce 0.65s ease-in-out infinite;
+    }
+
+    .song-row:hover .eq-bar:nth-child(2),
+    .song-row.active-track .eq-bar:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .song-row:hover .eq-bar:nth-child(3),
+    .song-row.active-track .eq-bar:nth-child(3) {
+      animation-delay: 0.34s;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040B1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A8A;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyberYellow selection:text-cyberBg">
+  <!-- Background Effects -->
+  <div class="cyber-grid"></div>
+  <div class="scanline-overlay"></div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    
+    <!-- HERO / HALAMAN AWAL -->
+    <header class="flex flex-col items-center text-center">
+      <!-- Top Status Tag -->
+      <div class="animate-hero-1 inline-flex items-center gap-2.5 px-3.5 py-1 mb-7 border border-cyberBlue/35 bg-cyberCard/80 cyber-cut-sm">
+        <span class="w-2 h-2 bg-cyberRed animate-ping"></span>
+        <span class="font-display text-[11px] tracking-[0.22em] uppercase text-cyberBlue">
+          ID // 21.08.2010
+        </span>
+      </div>
+
+      <!-- Profile Photo with Rotating HUD Frame -->
+      <div class="animate-hero-1 relative w-40 h-40 sm:w-44 sm:h-44 mb-7 flex items-center justify-center">
+        <!-- Outer HUD Ring -->
+        <svg class="hud-ring-outer absolute inset-0 w-full h-full text-cyberBlue/45" viewBox="0 0 180 180" fill="none">
+          <circle cx="90" cy="90" r="85" stroke="currentColor" stroke-width="1.2" stroke-dasharray="18 10 4 10" />
+          <circle cx="90" cy="5" r="2.5" fill="#FACC15" />
+          <circle cx="90" cy="175" r="2.5" fill="#EF4444" />
+        </svg>
+
+        <!-- Inner HUD Ring -->
+        <svg class="hud-ring-inner absolute inset-2.5 w-[calc(100%-20px)] h-[calc(100%-20px)] text-cyberYellow/50" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="74" stroke="currentColor" stroke-width="1" stroke-dasharray="36 22" />
+        </svg>
+
+        <!-- Photo Frame -->
+        <div class="relative w-32 h-32 sm:w-36 sm:h-36 p-1 bg-cyberCard border border-cyberBlue/70 cyber-cut shadow-[0_0_25px_rgba(56,189,248,0.18)]">
+          <!-- Ganti src di bawah dengan file foto Anda (misalnya: src="foto-wilson.jpg") -->
+          <img
+            id="profileImage"
+            src="https://placehold.co/400x400/08132B/38BDF8?text=WILSON"
+            alt="Foto Wilson Leonardus"
+            class="w-full h-full object-cover cyber-cut transition-transform duration-500 hover:scale-105"
+          />
+        </div>
+
+        <!-- Upload Photo Button -->
+        <label
+          for="photoInput"
+          title="Ganti Foto Profil"
+          class="cursor-pointer absolute -bottom-1 right-1 bg-cyberYellow text-cyberBg p-2 cyber-cut-sm hover:bg-cyberRed hover:text-white transition-all duration-200 shadow-lg"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </label>
+        <input id="photoInput" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- Nama Lengkap (Solid Color Only, Tanpa Umur) -->
+      <h1 class="animate-hero-2 font-display text-3xl sm:text-5xl font-extrabold tracking-wider uppercase text-cyberYellow">
+        WILSON LEONARDUS
+      </h1>
+
+      <!-- Welcome Text dengan Efek Typewriter (Solid Color Only) -->
+      <div class="animate-hero-2 mt-4 space-y-1 max-w-xl min-h-[54px]">
+        <p class="font-display text-xs sm:text-sm tracking-[0.2em] uppercase text-cyberBlue font-semibold">
+          <span id="typewriterLine1"></span><span id="cursor1" class="cursor-blink"></span>
+        </p>
+        <p class="font-display text-xs sm:text-sm tracking-[0.2em] uppercase text-cyberRed font-bold">
+          <span id="typewriterLine2"></span><span id="cursor2" class="cursor-blink hidden"></span>
+        </p>
+      </div>
+
+      <!-- 3 Navigation Options -->
+      <nav aria-label="Menu Utama" class="animate-hero-3 mt-9 flex flex-wrap justify-center gap-3 sm:gap-4 w-full max-w-xl">
+        <button
+          type="button"
+          onclick="switchTab('hobi')"
+          id="btn-hobi"
+          class="nav-tab flex-1 min-w-[130px] py-3 px-5 font-display text-xs sm:text-sm font-bold tracking-widest uppercase cyber-cut-sm border transition-all duration-200 bg-cyberYellow text-cyberBg border-cyberYellow shadow-[0_0_16px_rgba(250,204,21,0.3)]"
+        >
+          1. HOBI
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('biodata')"
+          id="btn-biodata"
+          class="nav-tab flex-1 min-w-[130px] py-3 px-5 font-display text-xs sm:text-sm font-bold tracking-widest uppercase cyber-cut-sm border transition-all duration-200 bg-cyberCard text-cyberBlue border-cyberBlue/35 hover:border-cyberBlue hover:text-cyberYellow"
+        >
+          2. BIODATA
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('songs')"
+          id="btn-songs"
+          class="nav-tab flex-1 min-w-[130px] py-3 px-5 font-display text-xs sm:text-sm font-bold tracking-widest uppercase cyber-cut-sm border transition-all duration-200 bg-cyberCard text-cyberRed border-cyberRed/40 hover:border-cyberRed hover:text-cyberYellow"
+        >
+          3. FAVORITE SONG
+        </button>
+      </nav>
+    </header>
+
+    <!-- CONTENT SECTIONS -->
+    <main class="mt-11">
+      
+      <!-- 1. HOBI (HORIZONTAL) -->
+      <section id="tab-hobi" class="tab-panel panel-animate">
+        <div class="flex items-center justify-between mb-5 border-b border-cyberBlue/25 pb-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold tracking-widest uppercase text-cyberYellow">
+            01 // HOBI
+          </h2>
+          <span class="text-xs font-semibold tracking-widest uppercase text-cyberBlue">
+            HORIZONTAL VIEW &rarr;
+          </span>
+        </div>
+
+        <!-- Horizontal Layout for All 4 Hobbies -->
+        <div class="flex flex-row gap-4 overflow-x-auto pb-3 snap-x">
+          
+          <!-- Point 1: BERMAIN BASKET -->
+          <article
+            style="--i: 0"
+            class="stagger-item hobby-card group relative flex-1 min-w-[220px] h-72 cyber-cut overflow-hidden border border-cyberBlue/35 hover:border-cyberYellow transition-colors duration-300 snap-start"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80"
+              alt="Bermain Basket"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-cyberBg/75 group-hover:bg-cyberBg/60 transition-colors duration-300"></div>
+            <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xs font-bold tracking-widest text-cyberYellow">01</span>
+                <span class="w-2 h-2 bg-cyberYellow group-hover:scale-150 transition-transform"></span>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold tracking-wider uppercase text-cyberYellow">
+                  BERMAIN BASKET
+                </h3>
+                <div class="w-8 group-hover:w-14 h-0.5 bg-cyberRed mt-2 transition-all duration-300"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Point 2: BERNYANYI -->
+          <article
+            style="--i: 1"
+            class="stagger-item hobby-card group relative flex-1 min-w-[220px] h-72 cyber-cut overflow-hidden border border-cyberBlue/35 hover:border-cyberBlue transition-colors duration-300 snap-start"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80"
+              alt="Bernyanyi"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-cyberBg/75 group-hover:bg-cyberBg/60 transition-colors duration-300"></div>
+            <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xs font-bold tracking-widest text-cyberBlue">02</span>
+                <span class="w-2 h-2 bg-cyberBlue group-hover:scale-150 transition-transform"></span>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold tracking-wider uppercase text-cyberBlue">
+                  BERNYANYI
+                </h3>
+                <div class="w-8 group-hover:w-14 h-0.5 bg-cyberYellow mt-2 transition-all duration-300"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Point 3: BEROLAHRAGA -->
+          <article
+            style="--i: 2"
+            class="stagger-item hobby-card group relative flex-1 min-w-[220px] h-72 cyber-cut overflow-hidden border border-cyberBlue/35 hover:border-cyberRed transition-colors duration-300 snap-start"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80"
+              alt="Berolahraga"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-cyberBg/75 group-hover:bg-cyberBg/60 transition-colors duration-300"></div>
+            <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xs font-bold tracking-widest text-cyberRed">03</span>
+                <span class="w-2 h-2 bg-cyberRed group-hover:scale-150 transition-transform"></span>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold tracking-wider uppercase text-cyberRed">
+                  BEROLAHRAGA
+                </h3>
+                <div class="w-8 group-hover:w-14 h-0.5 bg-cyberBlue mt-2 transition-all duration-300"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Point 4: BERMAIN ALAT MUSIK -->
+          <article
+            style="--i: 3"
+            class="stagger-item hobby-card group relative flex-1 min-w-[220px] h-72 cyber-cut overflow-hidden border border-cyberBlue/35 hover:border-cyberYellow transition-colors duration-300 snap-start"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80"
+              alt="Bermain Alat Musik"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div class="absolute inset-0 bg-cyberBg/75 group-hover:bg-cyberBg/60 transition-colors duration-300"></div>
+            <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xs font-bold tracking-widest text-cyberYellow">04</span>
+                <span class="w-2 h-2 bg-cyberYellow group-hover:scale-150 transition-transform"></span>
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold tracking-wider uppercase text-cyberYellow">
+                  BERMAIN ALAT MUSIK
+                </h3>
+                <div class="w-8 group-hover:w-14 h-0.5 bg-cyberRed mt-2 transition-all duration-300"></div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 2. BIO DATA -->
+      <section id="tab-biodata" class="tab-panel hidden">
+        <div class="flex items-center justify-between mb-5 border-b border-cyberBlue/25 pb-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold tracking-widest uppercase text-cyberBlue">
+            02 // BIO DATA
+          </h2>
+          <span class="text-xs font-semibold tracking-widest uppercase text-cyberRed">
+            PERSONAL RECORD
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Personal Details -->
+          <div class="lg:col-span-7 bg-cyberCard/90 border border-cyberBlue/30 p-6 cyber-cut space-y-3.5">
+            <div style="--i: 0" class="stagger-item flex flex-col sm:flex-row sm:justify-between border-b border-cyberBlue/15 pb-2.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">NAMA</span>
+              <span class="text-base font-bold tracking-wide text-cyberYellow">WILSON LEONARDUS</span>
+            </div>
+
+            <div style="--i: 1" class="stagger-item flex flex-col sm:flex-row sm:justify-between border-b border-cyberBlue/15 pb-2.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">SAUDARA</span>
+              <span class="text-base font-bold tracking-wide text-cyberBlue">ANAK PERTAMA DARI 3 BERSAUDARA</span>
+            </div>
+
+            <div style="--i: 2" class="stagger-item flex flex-col sm:flex-row sm:justify-between border-b border-cyberBlue/15 pb-2.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">UMUR</span>
+              <span class="text-base font-bold tracking-wide text-cyberRed">16 TAHUN</span>
+            </div>
+
+            <div style="--i: 3" class="stagger-item flex flex-col sm:flex-row sm:justify-between border-b border-cyberBlue/15 pb-2.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">TANGGAL LAHIR</span>
+              <span class="text-base font-bold tracking-wide text-cyberYellow">21 AGUSTUS 2010</span>
+            </div>
+
+            <div style="--i: 4" class="stagger-item flex flex-col sm:flex-row sm:justify-between border-b border-cyberBlue/15 pb-2.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">HEIGHT</span>
+              <span class="text-base font-bold tracking-wide text-cyberBlue">170 CM</span>
+            </div>
+
+            <div style="--i: 5" class="stagger-item flex flex-col sm:flex-row sm:justify-between border-b border-cyberBlue/15 pb-2.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">SEKOLAH</span>
+              <span class="text-base font-bold tracking-wide text-cyberYellow">SMA DAMAI JAKARTA BARAT</span>
+            </div>
+
+            <div style="--i: 6" class="stagger-item flex flex-col sm:flex-row sm:justify-between pt-0.5 hover:pl-1.5 transition-all">
+              <span class="text-xs font-display tracking-widest uppercase text-cyberBlue">KELAS</span>
+              <span class="text-base font-bold tracking-wide text-cyberRed">11-2</span>
+            </div>
+          </div>
+
+          <!-- Ayat Pilihan -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div style="--i: 2" class="stagger-item verse-pulse bg-cyberCard/90 border-l-4 border-cyberYellow p-5 cyber-cut-sm">
+              <p class="font-display text-xs font-bold tracking-widest uppercase text-cyberRed mb-2">
+                AYAT PILIHAN // YESAYA 60:22
+              </p>
+              <p class="text-base leading-relaxed font-medium text-cyberYellow">
+                "Yang paling kecil akan menjadi kaum yang besar, dan yang paling lemah akan menjadi bangsa yang kuat; Aku, TUHAN, akan melaksanakannya dengan segera pada waktunya."
+              </p>
+            </div>
+
+            <div style="--i: 4" class="stagger-item verse-pulse bg-cyberCard/90 border-l-4 border-cyberRed p-5 cyber-cut-sm">
+              <p class="font-display text-xs font-bold tracking-widest uppercase text-cyberYellow mb-2">
+                JOHN 3:17
+              </p>
+              <p class="text-base leading-relaxed font-medium text-cyberBlue">
+                "Jesus replied, 'You do not realize now what I am doing, but later you will understand."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FAVORITE SONG -->
+      <section id="tab-songs" class="tab-panel hidden">
+        <div class="flex items-center justify-between mb-5 border-b border-cyberBlue/25 pb-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold tracking-widest uppercase text-cyberRed">
+            03 // FAVORITE SONG
+          </h2>
+          <span class="text-xs font-semibold tracking-widest uppercase text-cyberYellow">
+            30 TRACKS // CLICK TO HIGHLIGHT
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Category 1: POP / ROCK (Font Kuning Solid + Border Samping Merah) -->
+          <div style="--i: 0" class="stagger-item bg-cyberCard/90 border-r-4 border-cyberRed border-t border-l border-b border-cyberBlue/25 p-5 cyber-cut">
+            <h3 class="font-display text-sm font-bold tracking-widest uppercase text-cyberYellow border-b border-cyberRed/50 pb-3 mb-3.5">
+              POP / ROCK
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base font-semibold text-cyberYellow">
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">01</span><span>Grenade - Bruno mars</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">02</span><span>champagne supernova - OASIS</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">03</span><span>You stole the show - Sienna spiro</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">04</span><span>End of the road - Boyz ll man</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">05</span><span>Just the way you are - Bruno mars</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">06</span><span>The Cure - Olivia rodrigo</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">07</span><span>Dive - Ed sheeran</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">08</span><span>Style - Taylor Swift</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">09</span><span>Love on top - Beyoncé</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberRed/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberRed font-display text-xs mt-1">10</span><span>A couple minutes - Olivia Dean</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-cyberYellow"></span><span class="eq-bar bg-cyberRed"></span></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2: WORSHIP (Font Putih Solid + Border Samping Biru Muda) -->
+          <div style="--i: 1" class="stagger-item bg-cyberCard/90 border-r-4 border-cyberBlue border-t border-l border-b border-cyberBlue/25 p-5 cyber-cut">
+            <h3 class="font-display text-sm font-bold tracking-widest uppercase text-white border-b border-cyberBlue/50 pb-3 mb-3.5">
+              WORSHIP
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base font-semibold text-white">
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">01</span><span>At the altar - ELEVATION RHYTHM</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">02</span><span>Fall like rain - PASSION</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">03</span><span>Build my life - Pat Barrett</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">04</span><span>Great is - Elevation Worship</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">05</span><span>Lubuk Hatiku - GMS Live</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">06</span><span>Sujud Di Altarnya - Symphony Worship</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">07</span><span>Father, bring me back - GMS Live</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">08</span><span>Hosanna - Hillsong Worship</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">09</span><span>Worthy - Elevation Worship</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-cyberBlue/15 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-cyberBlue font-display text-xs mt-1">10</span><span>MTSD - Connect Worship</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-cyberBlue"></span><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberBlue"></span></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 3: INDONESIAN SONG (Font Merah Solid + Border Samping Putih) -->
+          <div style="--i: 2" class="stagger-item bg-cyberCard/90 border-r-4 border-white border-t border-l border-b border-cyberBlue/25 p-5 cyber-cut">
+            <h3 class="font-display text-sm font-bold tracking-widest uppercase text-cyberRed border-b border-white/40 pb-3 mb-3.5">
+              INDONESIAN SONG
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base font-semibold text-cyberRed">
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">01</span><span>Mistiskus Cinta - Dewa 19</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">02</span><span>Firasat - Marcell</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">03</span><span>Cinta dan Rahasia - Glenn Fredly</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">04</span><span>Amatiran - Kunto aji</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">05</span><span>Terlalu singkat - SO7</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">06</span><span>Labirin - Tulus</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">07</span><span>Apalah - Raisa</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">08</span><span>Kangen - Dewa 19</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">09</span><span>24/7 - Romaria</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+              <li onclick="toggleTrack(this)" class="song-row cursor-pointer flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-white/10 transition-colors">
+                <div class="flex items-start gap-2.5"><span class="text-white font-display text-xs mt-1">10</span><span>Menghujam Jantungku - Tompi</span></div>
+                <div class="flex items-end gap-0.5 h-3.5 shrink-0"><span class="eq-bar bg-white"></span><span class="eq-bar bg-cyberRed"></span><span class="eq-bar bg-white"></span></div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-14 pt-5 border-t border-cyberBlue/20 text-center">
+      <p class="font-display text-xs tracking-[0.25em] uppercase text-cyberBlue">
+        WILSON LEONARDUS // PERSONAL BIOGRAPHY
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Typewriter Effect for Welcome Text
+    const text1 = 'WELCOME TO MY PERSONAL BIOGRAPHY,';
+    const text2 = 'EVERYTHING ABOUT LEONARDUS';
+
+    function runTypewriter() {
+      const el1 = document.getElementById('typewriterLine1');
+      const el2 = document.getElementById('typewriterLine2');
+      const cur1 = document.getElementById('cursor1');
+      const cur2 = document.getElementById('cursor2');
+
+      let idx1 = 0;
+      const interval1 = setInterval(() => {
+        el1.textContent += text1[idx1];
+        idx1++;
+        if (idx1 >= text1.length) {
+          clearInterval(interval1);
+          cur1.classList.add('hidden');
+          cur2.classList.remove('hidden');
+
+          let idx2 = 0;
+          const interval2 = setInterval(() => {
+            el2.textContent += text2[idx2];
+            idx2++;
+            if (idx2 >= text2.length) {
+              clearInterval(interval2);
+            }
+          }, 38);
+        }
+      }, 36);
+    }
+
+    window.addEventListener('DOMContentLoaded', runTypewriter);
+
+    // Tab Navigation with Re-triggered Entrance Animations
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+        panel.classList.remove('panel-animate');
+      });
+
+      const activePanel = document.getElementById(`tab-${tabName}`);
+      activePanel.classList.remove('hidden');
+      void activePanel.offsetWidth; // trigger reflow for animation
+      activePanel.classList.add('panel-animate');
+
+      // Reset stagger animations inside active tab
+      activePanel.querySelectorAll('.stagger-item').forEach((item) => {
+        item.style.animation = 'none';
+        void item.offsetWidth;
+        item.style.animation = '';
+      });
+
+      const styles = {
+        hobi: {
+          active: 'bg-cyberYellow text-cyberBg border-cyberYellow shadow-[0_0_16px_rgba(250,204,21,0.3)]',
+          inactive: 'bg-cyberCard text-cyberYellow border-cyberYellow/40 hover:border-cyberYellow',
+        },
+        biodata: {
+          active: 'bg-cyberBlue text-cyberBg border-cyberBlue shadow-[0_0_16px_rgba(56,189,248,0.3)]',
+          inactive: 'bg-cyberCard text-cyberBlue border-cyberBlue/35 hover:border-cyberBlue',
+        },
+        songs: {
+          active: 'bg-cyberRed text-white border-cyberRed shadow-[0_0_16px_rgba(239,68,68,0.3)]',
+          inactive: 'bg-cyberCard text-cyberRed border-cyberRed/40 hover:border-cyberRed',
+        },
+      };
+
+      ['hobi', 'biodata', 'songs'].forEach((key) => {
+        const btn = document.getElementById(`btn-${key}`);
+        btn.className = `nav-tab flex-1 min-w-[130px] py-3 px-5 font-display text-xs sm:text-sm font-bold tracking-widest uppercase cyber-cut-sm border transition-all duration-200 ${
+          key === tabName ? styles[key].active : styles[key].inactive
+        }`;
+      });
+    }
+
+    // Toggle Equalizer Animation on Song Click
+    function toggleTrack(el) {
+      const isAlreadyActive = el.classList.contains('active-track');
+      document.querySelectorAll('.song-row').forEach((row) => row.classList.remove('active-track'));
+      if (!isAlreadyActive) {
+        el.classList.add('active-track');
+      }
+    }
+
+    // Live Profile Photo Preview
+    const photoInput = document.getElementById('photoInput');
+    const profileImage = document.getElementById('profileImage');
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        profileImage.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
